@@ -57,6 +57,7 @@ export default function DashboardLayout({ children }: { children: ReactNode }) {
             ]
             : role === "tutor"
                 ? [
+                    { label: "Overview", href: "/dashboard/tutor", icon: LayoutDashboard },
                     { label: "Post a Tuition", href: "/dashboard/tutor/post-tuitions", icon: PlusCircle },
                     { label: "My Tuitions", href: "/dashboard/tutor/my-tuitions", icon: BookOpen },
                 ]
@@ -73,10 +74,11 @@ export default function DashboardLayout({ children }: { children: ReactNode }) {
         .toUpperCase();
 
     return (
-        <div className="min-h-screen w-full bg-slate-50 text-slate-900 flex flex-col lg:flex-row">
+        <div className=" min-h-screen w-full bg-slate-50 text-slate-900 flex flex-col lg:flex-row">
             {/* Left Sidebar (Clean Light + Sky Accent) */}
-            <aside className="w-full lg:w-64 lg:min-h-screen shrink-0 bg-white border-b lg:border-b-0 lg:border-r border-slate-200 flex flex-col justify-between">
-                <div>
+            <aside className="w-full lg:w-64 lg:h-screen lg:sticky lg:top-0 shrink-0 bg-white border-b lg:border-b-0 lg:border-r border-slate-200 flex flex-col">
+
+                <div className="flex flex-col flex-1 min-h-0 overflow-hidden">
                     {/* Brand Header */}
                     <div className="h-16 px-5 border-b border-slate-200/80 flex items-center gap-2.5">
                         <div className="w-8 h-8 rounded-lg bg-[#0284C7] text-white flex items-center justify-center shadow-xs">
@@ -103,7 +105,7 @@ export default function DashboardLayout({ children }: { children: ReactNode }) {
                     </div>
 
                     {/* Navigation Links */}
-                    <div className="px-3 pt-5 pb-2">
+                    <div className="px-3 pt-5 pb-2 flex-1 min-h-0 overflow-y-auto">
                         <p className="px-3 mb-2 text-[11px] font-semibold uppercase tracking-wider text-slate-400">
                             Navigation
                         </p>
@@ -143,7 +145,7 @@ export default function DashboardLayout({ children }: { children: ReactNode }) {
                 </div>
 
                 {/* Bottom Sign Out */}
-                <div className="p-3 border-t border-slate-200/80">
+                <div className="p-3 border-t border-slate-200/80 shrink-0">
                     <button
                         type="button"
                         onClick={handleSignOut}

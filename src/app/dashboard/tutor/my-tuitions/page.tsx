@@ -2,7 +2,13 @@
 
 import { useEffect, useState } from "react";
 import { authClient } from "@/lib/auth-client";
-import { Loader2, BookOpen, MapPin, Wallet, CalendarDays } from "lucide-react";
+import {
+    Loader2,
+    BookOpen,
+    MapPin,
+    Wallet,
+    CalendarDays,
+} from "lucide-react";
 import Image from "next/image";
 
 const SERVER_URL = process.env.NEXT_PUBLIC_SERVER_URL;
@@ -27,6 +33,8 @@ export default function MyTuitionsPage() {
     const [tuitions, setTuitions] = useState<Tuition[]>([]);
     const [loading, setLoading] = useState(true);
     const [error, setError] = useState("");
+    const [actionError, setActionError] = useState("");
+    const [updatingId, setUpdatingId] = useState("");
 
     const fetchMyTuitions = async () => {
         try {
@@ -69,6 +77,61 @@ export default function MyTuitionsPage() {
 
         loadTuitions();
     }, []);
+
+    const toggleTuitionStatus = async (tuition: Tuition) => {
+        try {
+            setActionError("");
+            setUpdatingId(tuition._id);
+
+            if (!SERVER_URL) {
+                throw new Error("Server URL is not configured.");
+            }
+
+            const { data, error: tokenError } = await authClient.token();
+
+            if (tokenError || !data?.token) {
+                throw new Error("Please login again.");
+            }
+
+            const response = await fetch(
+                `${SERVER_URL}/my-tuitions/${tuition._id}/status`,
+                {
+                    method: "PATCH",
+                    headers: {
+                        "Content-Type": "application/json",
+                        Authorization: `Bearer ${data.token}`,
+                    },
+                    body: JSON.stringify({
+                        isActive: !tuition.isActive,
+                    }),
+                }
+            );
+
+            const result = await response.json();
+
+            if (!response.ok) {
+                throw new Error(
+                    result.msg || "Failed to update tuition status."
+                );
+            }
+
+            setTuitions((previousTuitions) =>
+                previousTuitions.map((item) =>
+                    item._id === tuition._id
+                        ? { ...item, isActive: !item.isActive }
+                        : item
+                )
+            );
+        } catch (err) {
+            setActionError(
+                err instanceof Error
+                    ? err.message
+                    : "Something went wrong."
+            );
+        } finally {
+            setUpdatingId("");
+        }
+    };
 
     const statusClass = (status: string) => {
         if (status === "approved") {
@@ -118,6 +181,13 @@ export default function MyTuitionsPage() {
                     </div>
                 )}
 
+                {/* Action Error */}
+                {!loading && actionError && (
+                    <div className="mb-5 rounded-xl border border-rose-200 bg-rose-50 p-4 text-sm text-rose-700">
+                        {actionError}
+                    </div>
+                )}
+
                 {/* Empty State */}
                 {!loading && !error && tuitions.length === 0 && (
                     <div className="rounded-2xl border border-slate-200 bg-white px-5 py-16 text-center shadow-sm">
@@ -153,6 +223,8 @@ export default function MyTuitionsPage() {
                                     <Image
                                         src={tuition.bannerImage}
                                         alt={tuition.title}
+                                        width={1200}
+                                        height={480}
                                         className="h-48 w-full object-cover"
                                     />
                                 )}
@@ -207,11 +279,38 @@ export default function MyTuitionsPage() {
                                         {tuition.description}
                                     </p>
 
-                                    {/* Active Status */}
-                                    <div className="mt-5 border-t border-slate-100 pt-4">
-                                        <span className={`text-xs font-semibold ${tuition.isActive ? "text-emerald-600" : "text-slate-500"}`}>
+                                    {/* Active Status and Toggle Button */}
+                                    <div className="mt-5 flex flex-wrap items-center justify-between gap-3 border-t border-slate-100 pt-4">
+
+                                        <span
+                                            className={`text-xs font-semibold ${tuition.isActive
+                                                    ? "text-[#0284C7]"
+                                                    : "text-slate-500"
+                                                }`}
+                                        >
                                             {tuition.isActive ? "Active" : "Inactive"}
                                         </span>
+
+                                        <button
+                                            type="button"
+                                            onClick={() => toggleTuitionStatus(tuition)}
+                                            disabled={updatingId === tuition._id}
+                                            className={`rounded-lg px-4 py-2 text-sm font-semibold text-white transition disabled:cursor-not-allowed disabled:opacity-60 ${tuition.isActive
+                                                    ? "bg-slate-600 hover:bg-slate-700"
+                                                    : "bg-[#0284C7] hover:bg-[#0369A1]"
+                                                }`}
+                                        >
+                                            {updatingId === tuition._id ? (
+                                                <span className="flex items-center gap-2">
+                                                    <Loader2 size={16} className="animate-spin" />
+                                                    Updating...
+                                                </span>
+                                            ) : tuition.isActive ? (
+                                                "Deactivate"
+                                            ) : (
+                                                "Activate"
+                                            )}
+                                        </button>
                                     </div>
 
                                 </div>

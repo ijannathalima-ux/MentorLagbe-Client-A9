@@ -57,7 +57,8 @@ export default function DashboardLayout({ children }: { children: ReactNode }) {
             ]
             : role === "tutor"
                 ? [
-                    { label: "Post a Tuition", href: "/dashboard/tutor/post-tuition", icon: PlusCircle },
+                    { label: "Post a Tuition", href: "/dashboard/tutor/post-tuitions", icon: PlusCircle },
+                    { label: "My Tuitions", href: "/dashboard/tutor/my-tuitions", icon: BookOpen },
                 ]
                 : [
                     { label: "Dashboard", href: "/dashboard/admin", icon: ShieldCheck },
@@ -117,8 +118,8 @@ export default function DashboardLayout({ children }: { children: ReactNode }) {
                                         key={item.label}
                                         href={item.href}
                                         className={`flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-sm font-medium transition ${isActive
-                                                ? "bg-[#0284C7] text-white shadow-xs"
-                                                : "text-slate-600 hover:text-slate-900 hover:bg-slate-100"
+                                            ? "bg-[#0284C7] text-white shadow-xs"
+                                            : "text-slate-600 hover:text-slate-900 hover:bg-slate-100"
                                             }`}
                                     >
                                         <Icon className="w-4 h-4 shrink-0" />
@@ -130,8 +131,8 @@ export default function DashboardLayout({ children }: { children: ReactNode }) {
                             <Link
                                 href="/dashboard/profile"
                                 className={`flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-sm font-medium transition ${pathname === "/dashboard/profile"
-                                        ? "bg-[#0284C7] text-white shadow-xs"
-                                        : "text-slate-600 hover:text-slate-900 hover:bg-slate-100"
+                                    ? "bg-[#0284C7] text-white shadow-xs"
+                                    : "text-slate-600 hover:text-slate-900 hover:bg-slate-100"
                                     }`}
                             >
                                 <User className="w-4 h-4 shrink-0" />

@@ -52,8 +52,7 @@ export default function DashboardLayout({ children }: { children: ReactNode }) {
     const navItems =
         role === "student"
             ? [
-                { label: "Dashboard", href: "/dashboard/student", icon: LayoutDashboard },
-                { label: "Browse Tuitions", href: "/tuitions", icon: BookOpen },
+                { label: "Overview", href: "/dashboard/student", icon: LayoutDashboard },
                 { label: "My Applications", href: "/dashboard/student/my-applications", icon: FileText },
             ]
             : role === "tutor"

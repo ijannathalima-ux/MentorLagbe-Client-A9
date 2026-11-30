@@ -3,9 +3,67 @@
 import Link from "next/link";
 import { BookOpen, CheckCircle2, Clock, Crown, FileText, ArrowRight } from "lucide-react";
 import { authClient } from "@/lib/auth-client";
+import { useEffect, useState } from "react";
 
 export default function StudentDashboardPage() {
+
     const { data: session, isPending } = authClient.useSession();
+    const [totalApplied, setTotalApplied] = useState(0);
+    const [accepted, setAccepted] = useState(0);
+    const [pending, setPending] = useState(0);
+    const [statsLoading, setStatsLoading] = useState(true);
+
+    useEffect(() => {
+        const fetchApplicationStats = async () => {
+            try {
+                const { data } = await authClient.token();
+                const token = data?.token;
+
+                if (!token) return;
+
+                const response = await fetch(
+                    `${process.env.NEXT_PUBLIC_SERVER_URL}/student/applications`,
+                    {
+                        headers: {
+                            Authorization: `Bearer ${token}`,
+                        },
+                        cache: "no-store",
+                    }
+                );
+
+                const result = await response.json();
+
+                if (!response.ok) {
+                    throw new Error(result.msg || "Failed to fetch applications.");
+                }
+
+                const applications = result.applications || [];
+
+                setTotalApplied(applications.length);
+
+                setAccepted(
+                    applications.filter(
+                        (application: { status: string }) =>
+                            application.status === "accepted"
+                    ).length
+                );
+
+                setPending(
+                    applications.filter(
+                        (application: { status: string }) =>
+                            application.status === "pending"
+                    ).length
+                );
+            } catch (error) {
+                console.error("Application stats error:", error);
+            } finally {
+                setStatsLoading(false);
+            }
+        };
+
+        fetchApplicationStats();
+    }, []);
+
     const user = session?.user as
         | { name?: string | null; plan?: string | null }
         | undefined;
@@ -15,19 +73,19 @@ export default function StudentDashboardPage() {
     const stats = [
         {
             label: "Total Applied",
-            value: "0",
+            value: statsLoading ? "..." : String(totalApplied),
             subtext: "Tuition posts applied for",
             icon: FileText,
         },
         {
             label: "Accepted",
-            value: "0",
+            value: statsLoading ? "..." : String(accepted),
             subtext: "Approved by tutors",
             icon: CheckCircle2,
         },
         {
             label: "Pending",
-            value: "0",
+            value: statsLoading ? "..." : String(pending),
             subtext: "Awaiting tutor response",
             icon: Clock,
         },

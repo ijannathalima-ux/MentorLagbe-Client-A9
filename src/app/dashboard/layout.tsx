@@ -54,7 +54,7 @@ export default function DashboardLayout({ children }: { children: ReactNode }) {
             ? [
                 { label: "Dashboard", href: "/dashboard/student", icon: LayoutDashboard },
                 { label: "Browse Tuitions", href: "/tuitions", icon: BookOpen },
-                { label: "My Applications", href: "/dashboard/student#applications", icon: FileText },
+                { label: "My Applications", href: "/dashboard/student/my-applications", icon: FileText },
             ]
             : role === "tutor"
                 ? [

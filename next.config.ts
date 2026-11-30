@@ -5,11 +5,15 @@ const nextConfig: NextConfig = {
   experimental: {
     agentFeedback: true,
   },
-   images: {
+  images: {
     remotePatterns: [
       {
         protocol: 'https',
-        hostname: "i.ibb.co",
+        hostname: "ibb.co.com",
+      },
+      {
+        protocol: "https",
+        hostname: "i.postimg.cc",
       },
     ],
   },

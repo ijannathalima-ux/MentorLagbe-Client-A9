@@ -12,6 +12,7 @@ import {
     User,
     LogOut,
     GraduationCap,
+    Users,
 } from "lucide-react";
 import { authClient } from "@/lib/auth-client";
 
@@ -60,6 +61,7 @@ export default function DashboardLayout({ children }: { children: ReactNode }) {
                     { label: "Overview", href: "/dashboard/tutor", icon: LayoutDashboard },
                     { label: "Post a Tuition", href: "/dashboard/tutor/post-tuitions", icon: PlusCircle },
                     { label: "My Tuitions", href: "/dashboard/tutor/my-tuitions", icon: BookOpen },
+                    { label: "Applicants", href: "/dashboard/tutor/applicants", icon: Users },
                 ]
                 : [
                     { label: "Dashboard", href: "/dashboard/admin", icon: ShieldCheck },

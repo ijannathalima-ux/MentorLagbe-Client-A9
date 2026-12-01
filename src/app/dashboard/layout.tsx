@@ -63,7 +63,8 @@ export default function DashboardLayout({ children }: { children: ReactNode }) {
                     { label: "Applicants", href: "/dashboard/tutor/applicants", icon: Users },
                 ]
                 : [
-                    { label: "Dashboard", href: "/dashboard/admin", icon: ShieldCheck },
+                    { label: "Overview", href: "/dashboard/admin", icon: ShieldCheck },
+                    { label: "Manage Users", href: "/dashboard/admin/users", icon: Users },
                     { label: "Browse Tuitions", href: "/tuitions", icon: BookOpen },
                 ];
 

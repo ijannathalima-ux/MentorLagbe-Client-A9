@@ -14,6 +14,7 @@ import {
     X,
 } from "lucide-react";
 import Image from "next/image";
+import toast from "react-hot-toast";
 
 const SERVER_URL = process.env.NEXT_PUBLIC_SERVER_URL;
 
@@ -44,7 +45,6 @@ export default function TutorDashboardPage() {
     const [image, setImage] = useState<File | null>(null);
     const [preview, setPreview] = useState("");
     const [loading, setLoading] = useState(false);
-    const [message, setMessage] = useState("");
     const [error, setError] = useState("");
 
     const fileInputRef = useRef<HTMLInputElement>(null);
@@ -85,7 +85,6 @@ export default function TutorDashboardPage() {
         setImage(file);
         setPreview(URL.createObjectURL(file));
         setError("");
-        setMessage("");
     };
 
     const removeImage = () => {
@@ -117,7 +116,6 @@ export default function TutorDashboardPage() {
         if (loading) return;
 
         setLoading(true);
-        setMessage("");
         setError("");
 
         try {
@@ -208,13 +206,14 @@ export default function TutorDashboardPage() {
                 throw new Error(result.msg || "Failed to post tuition.");
             }
 
-            setMessage(
+            toast.success(
                 result.message || "Tuition posted successfully. Waiting for admin approval."
             );
 
             resetForm();
+
         } catch (err) {
-            setError(
+            toast.error(
                 err instanceof Error ? err.message : "Something went wrong."
             );
         } finally {
@@ -499,16 +498,6 @@ export default function TutorDashboardPage() {
                                 className="rounded-xl border border-rose-200 bg-rose-50 px-4 py-3 text-sm text-rose-700"
                             >
                                 {error}
-                            </div>
-                        )}
-
-                        {/* Success */}
-                        {message && (
-                            <div
-                                role="status"
-                                className="rounded-xl border border-sky-200 bg-[#E0F7FF] px-4 py-3 text-sm text-[#0369A1]"
-                            >
-                                {message}
                             </div>
                         )}
 

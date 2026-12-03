@@ -22,6 +22,7 @@ import {
     ArrowLeft,
 } from "lucide-react";
 import Image from "next/image";
+import toast from "react-hot-toast";
 
 const SERVER_URL = process.env.NEXT_PUBLIC_SERVER_URL;
 
@@ -61,7 +62,6 @@ export default function EditTuitionPage() {
     const [loading, setLoading] = useState(true);
     const [saving, setSaving] = useState(false);
     const [error, setError] = useState("");
-    const [message, setMessage] = useState("");
 
     const fileInputRef = useRef<HTMLInputElement>(null);
 
@@ -154,7 +154,6 @@ export default function EditTuitionPage() {
         }));
 
         setError("");
-        setMessage("");
     };
 
     const handleImageChange = (e: ChangeEvent<HTMLInputElement>) => {
@@ -182,7 +181,6 @@ export default function EditTuitionPage() {
         setPreview(URL.createObjectURL(file));
         setRemoveBannerImage(false);
         setError("");
-        setMessage("");
     };
 
     // Remove Selected Image
@@ -207,7 +205,6 @@ export default function EditTuitionPage() {
 
         setSaving(true);
         setError("");
-        setMessage("");
 
         try {
             if (!SERVER_URL) {
@@ -321,17 +318,15 @@ export default function EditTuitionPage() {
                 );
             }
 
-            setMessage(
-                result.message ||
-                "Tuition updated successfully. Waiting for admin approval."
-            );
+            toast.success(result.message || "Tuition updated successfully. Waiting for admin approval.");
 
             setTimeout(() => {
                 router.push("/dashboard/tutor/my-tuitions");
                 router.refresh();
             }, 1500);
+
         } catch (err) {
-            setError(
+            toast.error(
                 err instanceof Error
                     ? err.message
                     : "Something went wrong."
@@ -640,16 +635,6 @@ export default function EditTuitionPage() {
                                     className="rounded-xl border border-rose-200 bg-rose-50 px-4 py-3 text-sm text-rose-700"
                                 >
                                     {error}
-                                </div>
-                            )}
-
-                            {/* Success */}
-                            {message && (
-                                <div
-                                    role="status"
-                                    className="rounded-xl border border-sky-200 bg-[#E0F7FF] px-4 py-3 text-sm text-[#0369A1]"
-                                >
-                                    {message}
                                 </div>
                             )}
 

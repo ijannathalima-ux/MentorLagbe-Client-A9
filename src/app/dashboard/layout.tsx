@@ -54,6 +54,7 @@ export default function DashboardLayout({ children }: { children: ReactNode }) {
             ? [
                 { label: "Overview", href: "/dashboard/student", icon: LayoutDashboard },
                 { label: "My Applications", href: "/dashboard/student/my-applications", icon: FileText },
+                { label: "Browse Tuitions", href: "/tuitions", icon: BookOpen },
             ]
             : role === "tutor"
                 ? [
@@ -61,10 +62,12 @@ export default function DashboardLayout({ children }: { children: ReactNode }) {
                     { label: "Post a Tuition", href: "/dashboard/tutor/post-tuitions", icon: PlusCircle },
                     { label: "My Tuitions", href: "/dashboard/tutor/my-tuitions", icon: BookOpen },
                     { label: "Applicants", href: "/dashboard/tutor/applicants", icon: Users },
+                    { label: "Browse Tuitions", href: "/tuitions", icon: BookOpen },
                 ]
                 : [
                     { label: "Overview", href: "/dashboard/admin", icon: ShieldCheck },
                     { label: "Manage Users", href: "/dashboard/admin/users", icon: Users },
+                    { label: "Manage Tuitions", href: "/dashboard/admin/tuitions", icon: BookOpen },
                     { label: "Browse Tuitions", href: "/tuitions", icon: BookOpen },
                 ];
 

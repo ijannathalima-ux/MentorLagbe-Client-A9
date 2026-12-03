@@ -13,6 +13,7 @@ import {
     Trash2,
 } from "lucide-react";
 import Image from "next/image";
+import toast from "react-hot-toast";
 
 const SERVER_URL = process.env.NEXT_PUBLIC_SERVER_URL;
 
@@ -39,7 +40,6 @@ export default function MyTuitionsPage() {
     const [loading, setLoading] = useState(true);
     const [error, setError] = useState("");
     const [tuitionToDelete, setTuitionToDelete] = useState<Tuition | null>(null);
-    const [actionError, setActionError] = useState("");
     const [updatingId, setUpdatingId] = useState("");
     const [deletingId, setDeletingId] = useState("");
 
@@ -88,7 +88,6 @@ export default function MyTuitionsPage() {
     // Activate / Deactivate Tuition
     const toggleTuitionStatus = async (tuition: Tuition) => {
         try {
-            setActionError("");
             setUpdatingId(tuition._id);
 
             if (!SERVER_URL) {
@@ -130,8 +129,15 @@ export default function MyTuitionsPage() {
                         : item
                 )
             );
+
+            toast.success(
+                tuition.isActive
+                    ? "Tuition deactivated successfully."
+                    : "Tuition activated successfully."
+            );
+
         } catch (err) {
-            setActionError(
+            toast.error(
                 err instanceof Error
                     ? err.message
                     : "Something went wrong."
@@ -151,7 +157,6 @@ export default function MyTuitionsPage() {
 
         try {
             setTuitionToDelete(null);
-            setActionError("");
             setDeletingId(tuition._id);
 
             if (!SERVER_URL) {
@@ -187,8 +192,11 @@ export default function MyTuitionsPage() {
                     (item) => item._id !== tuition._id
                 )
             );
+
+            toast.success("Tuition deleted successfully")
+
         } catch (err) {
-            setActionError(
+            toast.error(
                 err instanceof Error
                     ? err.message
                     : "Something went wrong."
@@ -246,12 +254,6 @@ export default function MyTuitionsPage() {
                     </div>
                 )}
 
-                {/* Action Error */}
-                {!loading && actionError && (
-                    <div className="mb-5 rounded-xl border border-rose-200 bg-rose-50 p-4 text-sm text-rose-700">
-                        {actionError}
-                    </div>
-                )}
 
                 {/* Empty State */}
                 {!loading && !error && tuitions.length === 0 && (

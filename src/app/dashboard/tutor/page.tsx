@@ -20,6 +20,7 @@ const SERVER_URL = process.env.NEXT_PUBLIC_SERVER_URL;
 interface DashboardStats {
   totalPosts: number;
   activeApprovedPosts: number;
+  totalApplicants: number;
   plan: string;
 }
 
@@ -100,9 +101,9 @@ export default function TutorDashboardPage() {
     },
     {
       title: "Total Applicants",
-      value: "Coming Soon",
+      value: stats?.totalApplicants ?? 0,
       icon: Users,
-      description: "Application feature is upcoming",
+      description: "Students who applied to your tuitions",
     },
     {
       title: "Current Plan",

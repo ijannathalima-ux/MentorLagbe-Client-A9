@@ -11,10 +11,13 @@ import {
   User,
   LogOut,
   ChevronDown,
+  Moon,
+  Sun,
 } from "lucide-react";
 import Image from "next/image";
 import toast from "react-hot-toast";
 import { authClient } from "@/lib/auth-client";
+import { useTheme } from "@/components/shared/ThemeProvider";
 
 export type UserRole = "student" | "tutor" | "admin";
 
@@ -42,9 +45,12 @@ export default function Navbar({ user: propUser = null, onSignOut }: NavbarProps
 
   const pathname = usePathname();
   const router = useRouter();
+  const { theme, toggleTheme, mounted } = useTheme();
 
   const { data: session, isPending } = authClient.useSession();
   const user = (session?.user as NavbarUser | undefined) ?? propUser;
+
+  const isDark = mounted && theme === "dark";
 
   useEffect(() => {
     const handleOutsideClick = (event: MouseEvent) => {
@@ -109,43 +115,77 @@ export default function Navbar({ user: propUser = null, onSignOut }: NavbarProps
   };
 
   return (
-    <header className="sticky top-0 z-50 bg-white/90 backdrop-blur-md border-b border-slate-200">
+    <header
+      className={`sticky top-0 z-50 backdrop-blur-md border-b transition-colors ${isDark
+          ? "bg-slate-900/95 border-slate-800 text-slate-100"
+          : "bg-white/95 border-slate-200 text-slate-900"
+        }`}
+    >
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
         {/* Brand Logo */}
         <Link href="/" className="flex items-center gap-2.5 group">
           <div className="w-9 h-9 rounded-lg bg-[#0284C7] text-white flex items-center justify-center shadow-sm group-hover:bg-[#0369A1] transition">
             <GraduationCap className="w-5 h-5" />
           </div>
-          <span className="text-xl font-bold tracking-tight text-[#0F172A]">
-            Mentor<span className="text-[#0284C7]">Lagbe</span>
+          <span
+            className={`text-xl font-bold tracking-tight ${isDark ? "text-white" : "text-[#0F172A]"
+              }`}
+          >
+            Mentor<span className={isDark ? "text-sky-400" : "text-[#0284C7]"}>Lagbe</span>
           </span>
         </Link>
 
         {/* Desktop Navigation Links */}
         <nav className="hidden md:flex items-center gap-7">
-          {navLinks.map((link) => (
-            <Link
-              key={link.name}
-              href={link.href}
-              className={`text-sm font-medium transition ${isActive(link.href)
-                  ? "text-[#0284C7] font-semibold"
-                  : "text-slate-600 hover:text-[#0284C7]"
-                }`}
-            >
-              {link.name}
-            </Link>
-          ))}
+          {navLinks.map((link) => {
+            const active = isActive(link.href);
+            return (
+              <Link
+                key={link.name}
+                href={link.href}
+                className={`text-sm font-medium transition ${active
+                    ? isDark
+                      ? "text-sky-400 font-semibold"
+                      : "text-[#0284C7] font-semibold"
+                    : isDark
+                      ? "text-slate-300 hover:text-sky-400"
+                      : "text-slate-600 hover:text-[#0284C7]"
+                  }`}
+              >
+                {link.name}
+              </Link>
+            );
+          })}
         </nav>
 
-        {/* Desktop Auth / User Profile Dropdown */}
+        {/* Desktop Right Controls */}
         <div className="hidden md:flex items-center gap-3">
+          <button
+            type="button"
+            onClick={toggleTheme}
+            aria-label={isDark ? "Switch to light mode" : "Switch to dark mode"}
+            title={isDark ? "Light Mode" : "Dark Mode"}
+            className={`w-9 h-9 rounded-lg border flex items-center justify-center transition cursor-pointer ${isDark
+                ? "border-slate-700 bg-slate-800 text-amber-300 hover:bg-slate-700"
+                : "border-slate-200 bg-white text-slate-700 hover:bg-slate-100"
+              }`}
+          >
+            {isDark ? <Sun className="w-4 h-4" /> : <Moon className="w-4 h-4" />}
+          </button>
+
           {isPending ? (
-            <div className="h-9 w-28 rounded-lg bg-slate-100 animate-pulse" />
+            <div
+              className={`h-9 w-28 rounded-lg animate-pulse ${isDark ? "bg-slate-800" : "bg-slate-100"
+                }`}
+            />
           ) : !user ? (
             <>
               <Link
                 href="/sign-in"
-                className="px-4 py-2 text-sm font-medium text-slate-700 hover:text-[#0284C7] transition"
+                className={`px-4 py-2 text-sm font-medium transition ${isDark
+                    ? "text-slate-200 hover:text-sky-400"
+                    : "text-slate-700 hover:text-[#0284C7]"
+                  }`}
               >
                 Sign In
               </Link>
@@ -161,7 +201,10 @@ export default function Navbar({ user: propUser = null, onSignOut }: NavbarProps
               <button
                 type="button"
                 onClick={() => setProfileMenuOpen((prev) => !prev)}
-                className="flex items-center gap-2.5 pl-2 pr-3 py-1 rounded-full border border-slate-200 hover:border-[#0284C7]/50 bg-[#F4F8FA] transition cursor-pointer"
+                className={`flex items-center gap-2.5 pl-2 pr-3 py-1 rounded-full border transition cursor-pointer ${isDark
+                    ? "border-slate-700 hover:border-sky-500/50 bg-slate-800 text-slate-100"
+                    : "border-slate-200 hover:border-[#0284C7]/50 bg-[#F4F8FA] text-slate-800"
+                  }`}
                 aria-expanded={profileMenuOpen}
                 aria-haspopup="true"
               >
@@ -178,26 +221,42 @@ export default function Navbar({ user: propUser = null, onSignOut }: NavbarProps
                     {(user.name || "U").charAt(0).toUpperCase()}
                   </div>
                 )}
-                <span className="text-sm font-medium text-slate-800 max-w-[110px] truncate">
+                <span className="text-sm font-medium max-w-[110px] truncate">
                   {user.name || "User"}
                 </span>
-                <span className="text-[11px] font-semibold px-2 py-0.5 rounded-full bg-[#0284C7]/15 text-[#0369A1]">
+                <span
+                  className={`text-[11px] font-semibold px-2 py-0.5 rounded-full ${isDark
+                      ? "bg-sky-950 text-sky-300"
+                      : "bg-[#0284C7]/15 text-[#0369A1]"
+                    }`}
+                >
                   {roleBadgeText}
                 </span>
                 <ChevronDown
-                  className={`w-4 h-4 text-slate-500 transition-transform duration-200 ${profileMenuOpen ? "rotate-180" : ""
-                    }`}
+                  className={`w-4 h-4 transition-transform duration-200 ${isDark ? "text-slate-400" : "text-slate-500"
+                    } ${profileMenuOpen ? "rotate-180" : ""}`}
                 />
               </button>
 
               {profileMenuOpen && (
-                <div className="absolute right-0 mt-2 w-56 rounded-xl bg-white border border-slate-200 shadow-lg py-1.5 z-50">
-                  <div className="px-3.5 py-2 border-b border-slate-100">
-                    <p className="text-xs font-semibold text-slate-800 truncate">
+                <div
+                  className={`absolute right-0 mt-2 w-56 rounded-xl border shadow-lg py-1.5 z-50 ${isDark
+                      ? "bg-slate-900 border-slate-700 text-slate-100"
+                      : "bg-white border-slate-200 text-slate-700"
+                    }`}
+                >
+                  <div
+                    className={`px-3.5 py-2 border-b ${isDark ? "border-slate-800" : "border-slate-100"
+                      }`}
+                  >
+                    <p className="text-xs font-semibold truncate">
                       {user.name || "User"}
                     </p>
                     {user.email && (
-                      <p className="text-[11px] text-slate-500 truncate">
+                      <p
+                        className={`text-[11px] truncate ${isDark ? "text-slate-400" : "text-slate-500"
+                          }`}
+                      >
                         {user.email}
                       </p>
                     )}
@@ -206,7 +265,10 @@ export default function Navbar({ user: propUser = null, onSignOut }: NavbarProps
                   <Link
                     href={dashboardHref}
                     onClick={() => setProfileMenuOpen(false)}
-                    className="flex items-center gap-2.5 px-3.5 py-2 text-sm text-slate-700 hover:bg-[#E0F7FF] hover:text-[#0369A1] transition"
+                    className={`flex items-center gap-2.5 px-3.5 py-2 text-sm transition ${isDark
+                        ? "text-slate-200 hover:bg-slate-800 hover:text-sky-400"
+                        : "text-slate-700 hover:bg-[#E0F7FF] hover:text-[#0369A1]"
+                      }`}
                   >
                     <LayoutDashboard className="w-4 h-4" />
                     <span>Dashboard</span>
@@ -215,18 +277,27 @@ export default function Navbar({ user: propUser = null, onSignOut }: NavbarProps
                   <Link
                     href="/dashboard/profile"
                     onClick={() => setProfileMenuOpen(false)}
-                    className="flex items-center gap-2.5 px-3.5 py-2 text-sm text-slate-700 hover:bg-[#E0F7FF] hover:text-[#0369A1] transition"
+                    className={`flex items-center gap-2.5 px-3.5 py-2 text-sm transition ${isDark
+                        ? "text-slate-200 hover:bg-slate-800 hover:text-sky-400"
+                        : "text-slate-700 hover:bg-[#E0F7FF] hover:text-[#0369A1]"
+                      }`}
                   >
                     <User className="w-4 h-4" />
                     <span>Update Profile</span>
                   </Link>
 
-                  <div className="my-1 border-t border-slate-100" />
+                  <div
+                    className={`my-1 border-t ${isDark ? "border-slate-800" : "border-slate-100"
+                      }`}
+                  />
 
                   <button
                     type="button"
                     onClick={() => void handleSignOut()}
-                    className="w-full flex items-center gap-2.5 px-3.5 py-2 text-sm text-rose-600 hover:bg-rose-50 transition cursor-pointer"
+                    className={`w-full flex items-center gap-2.5 px-3.5 py-2 text-sm transition cursor-pointer ${isDark
+                        ? "text-rose-400 hover:bg-rose-950/40"
+                        : "text-rose-600 hover:bg-rose-50"
+                      }`}
                   >
                     <LogOut className="w-4 h-4" />
                     <span>Sign Out</span>
@@ -237,92 +308,63 @@ export default function Navbar({ user: propUser = null, onSignOut }: NavbarProps
           )}
         </div>
 
-        {/* Mobile Menu Button */}
-        <button
-          type="button"
-          onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-          className="md:hidden p-2 rounded-lg text-slate-700 hover:bg-slate-100 transition"
-          aria-label="Toggle Menu"
-        >
-          {mobileMenuOpen ? <X className="w-6 h-6" /> : <Menu className="w-6 h-6" />}
-        </button>
+        {/* Mobile Right Controls */}
+        <div className="flex md:hidden items-center gap-2">
+          <button
+            type="button"
+            onClick={toggleTheme}
+            aria-label={isDark ? "Switch to light mode" : "Switch to dark mode"}
+            className={`w-9 h-9 rounded-lg border flex items-center justify-center transition cursor-pointer ${isDark
+                ? "border-slate-700 bg-slate-800 text-amber-300 hover:bg-slate-700"
+                : "border-slate-200 bg-white text-slate-700 hover:bg-slate-100"
+              }`}
+          >
+            {isDark ? <Sun className="w-4 h-4" /> : <Moon className="w-4 h-4" />}
+          </button>
+
+          <button
+            type="button"
+            onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
+            className={`p-2 rounded-lg transition ${isDark
+                ? "text-slate-200 hover:bg-slate-800"
+                : "text-slate-700 hover:bg-slate-100"
+              }`}
+            aria-label="Toggle Menu"
+          >
+            {mobileMenuOpen ? <X className="w-6 h-6" /> : <Menu className="w-6 h-6" />}
+          </button>
+        </div>
       </div>
 
       {/* Mobile Dropdown Menu */}
       {mobileMenuOpen && (
-        <div className="md:hidden bg-white border-b border-slate-200 px-4 py-4 space-y-3">
+        <div
+          className={`md:hidden border-b px-4 py-4 space-y-3 ${isDark
+              ? "bg-slate-900 border-slate-800 text-slate-100"
+              : "bg-white border-slate-200 text-slate-800"
+            }`}
+        >
           <div className="flex flex-col space-y-2">
-            {navLinks.map((link) => (
-              <Link
-                key={link.name}
-                href={link.href}
-                onClick={() => setMobileMenuOpen(false)}
-                className={`px-3 py-2 rounded-lg text-sm font-medium ${isActive(link.href)
-                    ? "bg-[#E0F7FF] text-[#0369A1] font-semibold"
-                    : "text-slate-700 hover:bg-slate-50"
-                  }`}
-              >
-                {link.name}
-              </Link>
-            ))}
-          </div>
-
-          <div className="pt-3 border-t border-slate-200">
-            {isPending ? (
-              <div className="h-9 w-full rounded-lg bg-slate-100 animate-pulse" />
-            ) : !user ? (
-              <div className="flex items-center gap-3">
+            {navLinks.map((link) => {
+              const active = isActive(link.href);
+              return (
                 <Link
-                  href="/sign-in"
+                  key={link.name}
+                  href={link.href}
                   onClick={() => setMobileMenuOpen(false)}
-                  className="flex-1 text-center py-2 text-sm font-medium rounded-lg border border-slate-300 text-slate-700"
+                  className={`px-3 py-2 rounded-lg text-sm font-medium ${active
+                      ? isDark
+                        ? "bg-sky-950 text-sky-300 font-semibold"
+                        : "bg-[#E0F7FF] text-[#0369A1] font-semibold"
+                      : isDark
+                        ? "text-slate-200 hover:bg-slate-800"
+                        : "text-slate-700 hover:bg-slate-50"
+                    }`}
                 >
-                  Sign In
+                  {link.name}
                 </Link>
-                <Link
-                  href="/sign-up"
-                  onClick={() => setMobileMenuOpen(false)}
-                  className="flex-1 text-center py-2 text-sm font-semibold rounded-lg bg-[#0284C7] text-white"
-                >
-                  Sign Up
-                </Link>
-              </div>
-            ) : (
-              <div className="space-y-2">
-                <div className="flex items-center justify-between px-3 py-2 rounded-lg bg-[#F4F8FA]">
-                  <div className="flex items-center gap-2">
-                    <User className="w-4 h-4 text-[#0284C7]" />
-                    <span className="text-sm font-medium text-slate-800">
-                      {user.name || "User"}
-                    </span>
-                  </div>
-                  <span className="text-xs font-semibold px-2 py-0.5 rounded-full bg-[#E0F7FF] text-[#0369A1]">
-                    {roleBadgeText}
-                  </span>
-                </div>
-                <Link
-                  href={dashboardHref}
-                  onClick={() => setMobileMenuOpen(false)}
-                  className="block w-full text-center py-2 text-sm font-medium rounded-lg bg-[#E0F7FF] text-[#0369A1]"
-                >
-                  Dashboard
-                </Link>
-                <Link
-                  href="/dashboard/profile"
-                  onClick={() => setMobileMenuOpen(false)}
-                  className="block w-full text-center py-2 text-sm font-medium rounded-lg border border-slate-200 text-slate-700"
-                >
-                  Update Profile
-                </Link>
-                <button
-                  type="button"
-                  onClick={() => void handleSignOut()}
-                  className="w-full py-2 text-sm font-medium rounded-lg text-rose-600 bg-rose-50"
-                >
-                  Sign Out
-                </button>
-              </div>
-            )}
+              );
+            })}
           </div>
         </div>
       )}

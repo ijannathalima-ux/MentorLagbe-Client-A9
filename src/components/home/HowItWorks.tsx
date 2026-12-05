@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useState } from "react";
 import {
     Search,
     FileText,
@@ -11,6 +11,7 @@ import {
     Users,
     BadgeDollarSign,
 } from "lucide-react";
+import { useTheme } from "@/components/shared/ThemeProvider";
 
 type FlowRole = "student" | "tutor";
 
@@ -69,123 +70,173 @@ const TUTOR_STEPS = [
 ];
 
 export default function HowItWorks() {
+    const { theme, mounted } = useTheme();
+    const isDark = mounted && theme === "dark";
+
     const [activeRole, setActiveRole] = useState<FlowRole>("student");
-    const [isVisible, setIsVisible] = useState<boolean>(false);
-    const sectionRef = useRef<HTMLElement | null>(null);
-
-    useEffect(() => {
-        const target = sectionRef.current;
-        if (!target) return;
-
-        const observer = new IntersectionObserver(
-            ([entry]) => {
-                if (entry.isIntersecting) {
-                    setIsVisible(true);
-                    observer.disconnect();
-                }
-            },
-            { threshold: 0.15 }
-        );
-
-        observer.observe(target);
-        return () => observer.disconnect();
-    }, []);
 
     const steps = activeRole === "student" ? STUDENT_STEPS : TUTOR_STEPS;
 
     return (
         <section
             id="how-it-works"
-            ref={sectionRef}
-            className="relative overflow-hidden py-16 lg:py-20 bg-[#F4F8FA]"
+            style={{
+                backgroundColor: isDark ? "#020617" : "#F4F8FA",
+                color: isDark ? "#f8fafc" : "#0F172A",
+            }}
+            className="mentor-how-it-works relative overflow-hidden py-16 lg:py-20 transition-colors"
         >
             <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-                {/* Section Header with Scroll Up Reveal */}
-                <div
-                    className={`text-center max-w-2xl mx-auto transition-all duration-700 ease-out ${isVisible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-8"
-                        }`}
-                >
-                    <span className="inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full bg-white border border-[#0284C7]/20 text-[#0284C7] text-xs font-bold uppercase tracking-wider shadow-2xs">
+                {/* Section Header */}
+                <div className="text-center max-w-2xl mx-auto">
+                    <span
+                        style={{
+                            backgroundColor: isDark ? "#0f172a" : "#ffffff",
+                            borderColor: isDark ? "#0369a1" : "rgba(2, 132, 199, 0.2)",
+                            color: isDark ? "#38bdf8" : "#0284C7",
+                        }}
+                        className="inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full border text-xs font-bold uppercase tracking-wider shadow-2xs"
+                    >
                         Platform Workflow
                     </span>
-                    <h2 className="text-2xl sm:text-3xl font-bold text-[#0F172A] mt-3">
+
+                    <h2
+                        style={{ color: isDark ? "#ffffff" : "#0F172A" }}
+                        className="text-2xl sm:text-3xl font-bold mt-3"
+                    >
                         How MentorLagbe Works
                     </h2>
-                    <p className="text-sm sm:text-base text-slate-600 mt-2">
-                        Switch between Student and Tutor workflows to see how batches are published, moderated, and enrolled.
+
+                    <p
+                        style={{ color: isDark ? "#cbd5e1" : "#475569" }}
+                        className="text-sm sm:text-base mt-2"
+                    >
+                        Switch between Student and Tutor workflows to see how batches are
+                        published, moderated, and enrolled.
                     </p>
 
                     {/* Role Toggle Pill */}
-                    <div className="mt-6 inline-flex p-1 rounded-xl bg-white border border-slate-200 shadow-2xs">
+                    <div
+                        style={{
+                            backgroundColor: isDark ? "#0f172a" : "#ffffff",
+                            borderColor: isDark ? "#1e293b" : "#e2e8f0",
+                        }}
+                        className="mt-6 inline-flex p-1 rounded-xl border shadow-2xs"
+                    >
                         <button
                             type="button"
                             onClick={() => setActiveRole("student")}
-                            className={`px-4 py-2 rounded-lg text-xs sm:text-sm font-semibold transition cursor-pointer ${activeRole === "student"
-                                    ? "bg-[#0284C7] text-white shadow-xs"
-                                    : "text-slate-600 hover:text-[#0F172A]"
-                                }`}
+                            style={
+                                activeRole === "student"
+                                    ? { backgroundColor: "#0284C7", color: "#ffffff" }
+                                    : {
+                                        backgroundColor: "transparent",
+                                        color: isDark ? "#e2e8f0" : "#475569",
+                                    }
+                            }
+                            className="px-4 py-2 rounded-lg text-xs sm:text-sm font-semibold transition cursor-pointer"
                         >
                             For Students
                         </button>
+
                         <button
                             type="button"
                             onClick={() => setActiveRole("tutor")}
-                            className={`px-4 py-2 rounded-lg text-xs sm:text-sm font-semibold transition cursor-pointer ${activeRole === "tutor"
-                                    ? "bg-[#0D9488] text-white shadow-xs"
-                                    : "text-slate-600 hover:text-[#0F172A]"
-                                }`}
+                            style={
+                                activeRole === "tutor"
+                                    ? { backgroundColor: "#0D9488", color: "#ffffff" }
+                                    : {
+                                        backgroundColor: "transparent",
+                                        color: isDark ? "#e2e8f0" : "#475569",
+                                    }
+                            }
+                            className="px-4 py-2 rounded-lg text-xs sm:text-sm font-semibold transition cursor-pointer"
                         >
                             For Tutors
                         </button>
                     </div>
                 </div>
 
-                {/* 4-Step Cards with Staggered Bottom-to-Top Reveal */}
+                {/* 4-Step Cards */}
                 <div className="mt-12 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
-                    {steps.map((item, idx) => {
+                    {steps.map((item) => {
                         const IconComponent = item.icon;
                         const isTutor = activeRole === "tutor";
+
                         return (
                             <div
                                 key={`${activeRole}-${item.step}`}
-                                style={{ transitionDelay: `${idx * 110}ms` }}
-                                className={`group h-full flex flex-col justify-between rounded-2xl bg-white border border-slate-200/90 p-6 shadow-2xs hover:-translate-y-1 hover:shadow-md transition-all duration-700 ease-out ${isTutor
-                                        ? "hover:border-[#0D9488]/50"
-                                        : "hover:border-[#0284C7]/50"
-                                    } ${isVisible
-                                        ? "opacity-100 translate-y-0"
-                                        : "opacity-0 translate-y-10"
-                                    }`}
+                                style={{
+                                    backgroundColor: isDark ? "#0f172a" : "#ffffff",
+                                    borderColor: isDark ? "#1e293b" : "#e2e8f0",
+                                    color: isDark ? "#f8fafc" : "#0F172A",
+                                }}
+                                className="group h-full flex flex-col justify-between rounded-2xl border p-6 shadow-2xs hover:-translate-y-1 hover:shadow-md transition-all duration-300"
                             >
                                 <div>
                                     <div className="flex items-center justify-between mb-5">
                                         <div
-                                            className={`w-11 h-11 rounded-xl flex items-center justify-center transition ${isTutor
-                                                    ? "bg-teal-50 text-[#0D9488]"
-                                                    : "bg-[#E0F7FF] text-[#0284C7]"
-                                                }`}
+                                            style={{
+                                                backgroundColor: isTutor
+                                                    ? isDark
+                                                        ? "#042f2e"
+                                                        : "#f0fdfa"
+                                                    : isDark
+                                                        ? "#082f49"
+                                                        : "#E0F7FF",
+                                                color: isTutor
+                                                    ? isDark
+                                                        ? "#2dd4bf"
+                                                        : "#0D9488"
+                                                    : isDark
+                                                        ? "#38bdf8"
+                                                        : "#0284C7",
+                                            }}
+                                            className="w-11 h-11 rounded-xl flex items-center justify-center transition"
                                         >
                                             <IconComponent className="w-5 h-5" />
                                         </div>
-                                        <span className="text-2xl font-extrabold text-slate-200 group-hover:text-slate-300 transition">
+
+                                        <span
+                                            style={{ color: isDark ? "#475569" : "#cbd5e1" }}
+                                            className="text-2xl font-extrabold transition"
+                                        >
                                             {item.step}
                                         </span>
                                     </div>
 
-                                    <h3 className="text-lg font-bold text-[#0F172A]">
+                                    <h3
+                                        style={{ color: isDark ? "#ffffff" : "#0F172A" }}
+                                        className="text-lg font-bold"
+                                    >
                                         {item.title}
                                     </h3>
-                                    <p className="text-sm text-slate-600 mt-2 leading-relaxed">
+
+                                    <p
+                                        style={{ color: isDark ? "#cbd5e1" : "#475569" }}
+                                        className="text-sm mt-2 leading-relaxed"
+                                    >
                                         {item.desc}
                                     </p>
                                 </div>
 
-                                <div className="mt-6 pt-3 border-t border-slate-100 flex items-center justify-between text-xs font-semibold text-slate-400">
-                                    <span>Step {item.step}</span>
+                                <div
+                                    style={{ borderTopColor: isDark ? "#1e293b" : "#f1f5f9" }}
+                                    className="mt-6 pt-3 border-t flex items-center justify-between text-xs font-semibold"
+                                >
+                                    <span style={{ color: isDark ? "#94a3b8" : "#64748b" }}>
+                                        Step {item.step}
+                                    </span>
                                     <span
-                                        className={
-                                            isTutor ? "text-[#0D9488]" : "text-[#0284C7]"
-                                        }
+                                        style={{
+                                            color: isTutor
+                                                ? isDark
+                                                    ? "#2dd4bf"
+                                                    : "#0D9488"
+                                                : isDark
+                                                    ? "#38bdf8"
+                                                    : "#0284C7",
+                                        }}
                                     >
                                         {isTutor ? "Tutor Flow" : "Student Flow"}
                                     </span>

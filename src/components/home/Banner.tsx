@@ -12,6 +12,7 @@ import {
   Users,
   CheckCircle2,
 } from "lucide-react";
+import { useTheme } from "@/components/shared/ThemeProvider";
 
 const POPULAR_TOPICS: string[] = [
   "Math",
@@ -23,6 +24,9 @@ const POPULAR_TOPICS: string[] = [
 
 export default function Banner() {
   const router = useRouter();
+  const { theme, mounted } = useTheme();
+  const isDark = mounted && theme === "dark";
+
   const [searchQuery, setSearchQuery] = useState<string>("");
 
   const handleSearch = (e: React.FormEvent<HTMLFormElement>) => {
@@ -36,59 +40,114 @@ export default function Banner() {
   };
 
   return (
-    <section className="relative overflow-hidden bg-[#F4F8FA] border-b border-slate-200/80">
+    <section
+      style={{
+        backgroundColor: isDark ? "#020617" : "#F4F8FA",
+        color: isDark ? "#f8fafc" : "#0F172A",
+        borderBottomColor: isDark ? "#1e293b" : "#e2e8f0",
+      }}
+      className="mentor-banner relative overflow-hidden border-b transition-colors"
+    >
       {/* Subtle Dot Grid Pattern */}
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute inset-0 bg-[radial-gradient(#0284C7_1px,transparent_1px)] bg-size:[24px_24px] opacity-[0.06]"
+        className="pointer-events-none absolute inset-0 bg-[radial-gradient(#0284C7_1px,transparent_1px)] bg-[length:24px_24px]"
+        style={{ opacity: isDark ? 0.12 : 0.06 }}
       />
 
       {/* Ambient Sky & Teal Light Glows */}
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute -top-28 right-1/4 w-md h-112 rounded-full bg-[#0284C7]/12 blur-3xl"
+        className="pointer-events-none absolute -top-28 right-1/4 w-96 h-96 rounded-full blur-3xl"
+        style={{
+          backgroundColor: isDark
+            ? "rgba(56, 189, 248, 0.12)"
+            : "rgba(2, 132, 199, 0.12)",
+        }}
       />
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute -bottom-28 -left-20 w-104 h-104 rounded-full bg-[#0D9488]/10 blur-3xl"
+        className="pointer-events-none absolute -bottom-28 -left-20 w-96 h-96 rounded-full blur-3xl"
+        style={{
+          backgroundColor: isDark
+            ? "rgba(45, 212, 191, 0.10)"
+            : "rgba(13, 148, 136, 0.10)",
+        }}
       />
 
       <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14 lg:py-20">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
           {/* Left Column */}
           <div className="lg:col-span-7 text-left">
-            <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/90 border border-[#0284C7]/20 text-[#0369A1] text-xs font-semibold shadow-2xs mb-5">
-              <Sparkles className="w-3.5 h-3.5 text-[#0284C7]" />
+            <div
+              style={{
+                backgroundColor: isDark ? "#0f172a" : "#ffffff",
+                borderColor: isDark ? "#0369a1" : "rgba(2, 132, 199, 0.2)",
+                color: isDark ? "#7dd3fc" : "#0369A1",
+              }}
+              className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full border text-xs font-semibold shadow-2xs mb-5"
+            >
+              <Sparkles
+                style={{ color: isDark ? "#38bdf8" : "#0284C7" }}
+                className="w-3.5 h-3.5"
+              />
               <span>Modern Tuition &amp; Mentorship Platform</span>
             </div>
 
-            <h1 className="text-3xl sm:text-5xl font-extrabold tracking-tight text-[#0F172A] leading-[1.13]">
+            <h1
+              style={{ color: isDark ? "#ffffff" : "#0F172A" }}
+              className="text-3xl sm:text-5xl font-extrabold tracking-tight leading-[1.13]"
+            >
               Learn Smarter With{" "}
-              <span className="bg-gradient-to-r from-[#0284C7] via-[#0369A1] to-[#0D9488] bg-clip-text text-transparent">
+              <span
+                style={{
+                  color: isDark ? "#38bdf8" : "#0284C7",
+                }}
+              >
                 Trusted Mentors
               </span>
             </h1>
 
-            <p className="mt-4 text-base sm:text-lg text-slate-600 max-w-2xl leading-relaxed">
-              Find structured subject batches and personal mentors tailored to your study goals. Compare learning modes, check monthly fees, and apply with clarity.
+            <p
+              style={{ color: isDark ? "#cbd5e1" : "#475569" }}
+              className="mt-4 text-base sm:text-lg max-w-2xl leading-relaxed"
+            >
+              Find structured subject batches and personal mentors tailored to
+              your study goals. Compare learning modes, check monthly fees, and
+              apply with clarity.
             </p>
 
             {/* Search Bar */}
             <form
               onSubmit={handleSearch}
-              className="mt-7 max-w-xl flex items-center bg-white/95 p-1.5 rounded-2xl border border-slate-200/90 shadow-md shadow-sky-950/5 focus-within:border-[#0284C7] focus-within:ring-4 focus-within:ring-[#0284C7]/12 transition"
+              style={{
+                backgroundColor: isDark ? "#0f172a" : "#ffffff",
+                borderColor: isDark ? "#334155" : "#e2e8f0",
+              }}
+              className="mt-7 max-w-xl flex items-center p-1.5 rounded-2xl border shadow-md transition"
             >
-              <Search className="w-5 h-5 text-slate-400 ml-3.5 shrink-0" />
+              <Search
+                style={{ color: isDark ? "#94a3b8" : "#94a3b8" }}
+                className="w-5 h-5 ml-3.5 shrink-0"
+              />
               <input
                 type="text"
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
                 placeholder="Search subject, class level, or topic..."
-                className="w-full px-3 py-2.5 text-sm text-slate-800 placeholder:text-slate-400 bg-transparent focus:outline-none"
+                style={{
+                  color: isDark ? "#f8fafc" : "#1e293b",
+                  backgroundColor: "transparent",
+                }}
+                className="w-full px-3 py-2.5 text-sm placeholder:text-slate-400 focus:outline-none"
               />
               <button
                 type="submit"
-                className="inline-flex items-center gap-1.5 px-5 py-2.5 rounded-xl bg-gradient-to-r from-[#0284C7] to-[#0369A1] hover:from-[#0369A1] hover:to-[#0284C7] text-white text-sm font-semibold shadow-sm transition shrink-0 cursor-pointer"
+                style={{
+                  backgroundColor: "#0284C7",
+                  color: "#ffffff",
+                }}
+                className="inline-flex items-center gap-1.5 px-5 py-2.5 rounded-xl hover:opacity-95 text-sm font-semibold shadow-sm transition shrink-0 cursor-pointer"
               >
                 <span>Explore</span>
                 <ArrowUpRight className="w-4 h-4" />
@@ -97,14 +156,22 @@ export default function Banner() {
 
             {/* Popular Topics */}
             <div className="mt-5 flex flex-wrap items-center gap-2">
-              <span className="text-xs font-medium text-slate-500 mr-1">
+              <span
+                style={{ color: isDark ? "#94a3b8" : "#64748b" }}
+                className="text-xs font-medium mr-1"
+              >
                 Trending:
               </span>
               {POPULAR_TOPICS.map((topic) => (
                 <Link
                   key={topic}
                   href={`/tuitions?subject=${encodeURIComponent(topic)}`}
-                  className="px-3.5 py-1 rounded-full bg-white/90 hover:bg-[#E0F7FF] text-slate-700 hover:text-[#0369A1] border border-slate-200/90 hover:border-[#0284C7]/30 text-xs font-semibold transition shadow-2xs"
+                  style={{
+                    backgroundColor: isDark ? "#0f172a" : "#ffffff",
+                    borderColor: isDark ? "#334155" : "#e2e8f0",
+                    color: isDark ? "#e2e8f0" : "#334155",
+                  }}
+                  className="px-3.5 py-1 rounded-full border text-xs font-semibold transition shadow-2xs hover:border-sky-500"
                 >
                   {topic}
                 </Link>
@@ -112,13 +179,25 @@ export default function Banner() {
             </div>
 
             {/* Subtle Trust Strip */}
-            <div className="mt-7 pt-5 border-t border-slate-200/70 flex flex-wrap items-center gap-x-6 gap-y-2 text-xs font-medium text-slate-600">
+            <div
+              style={{
+                borderTopColor: isDark ? "#1e293b" : "#e2e8f0",
+                color: isDark ? "#cbd5e1" : "#475569",
+              }}
+              className="mt-7 pt-5 border-t flex flex-wrap items-center gap-x-6 gap-y-2 text-xs font-medium"
+            >
               <span className="inline-flex items-center gap-1.5">
-                <CheckCircle2 className="w-4 h-4 text-[#0D9488]" />
+                <CheckCircle2
+                  style={{ color: isDark ? "#2dd4bf" : "#0D9488" }}
+                  className="w-4 h-4"
+                />
                 Curated &amp; approved listings
               </span>
               <span className="inline-flex items-center gap-1.5">
-                <CheckCircle2 className="w-4 h-4 text-[#0284C7]" />
+                <CheckCircle2
+                  style={{ color: isDark ? "#38bdf8" : "#0284C7" }}
+                  className="w-4 h-4"
+                />
                 Online &amp; offline options
               </span>
             </div>
@@ -126,73 +205,164 @@ export default function Banner() {
 
           {/* Right Column: Elevated Overview Card */}
           <div className="lg:col-span-5">
-            <div className="relative rounded-3xl bg-white/95 backdrop-blur-md border border-slate-200/90 p-6 sm:p-7 shadow-xl shadow-sky-950/5">
-              <div className="flex items-center justify-between gap-3 pb-5 border-b border-slate-100">
+            <div
+              style={{
+                backgroundColor: isDark ? "#0f172a" : "#ffffff",
+                borderColor: isDark ? "#1e293b" : "#e2e8f0",
+                color: isDark ? "#f8fafc" : "#0F172A",
+              }}
+              className="relative rounded-3xl border p-6 sm:p-7 shadow-xl transition-colors"
+            >
+              <div
+                style={{ borderBottomColor: isDark ? "#1e293b" : "#f1f5f9" }}
+                className="flex items-center justify-between gap-3 pb-5 border-b"
+              >
                 <div>
-                  <p className="text-[11px] font-bold uppercase tracking-widest text-[#0284C7]">
+                  <p
+                    style={{ color: isDark ? "#38bdf8" : "#0284C7" }}
+                    className="text-[11px] font-bold uppercase tracking-widest"
+                  >
                     MentorLagbe Overview
                   </p>
-                  <h2 className="text-lg font-bold text-[#0F172A] mt-0.5">
+                  <h2
+                    style={{ color: isDark ? "#ffffff" : "#0F172A" }}
+                    className="text-lg font-bold mt-0.5"
+                  >
                     Why Learners Choose Us
                   </h2>
                 </div>
-                <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#E0F7FF] text-[#0369A1] text-xs font-semibold">
-                  <span className="w-1.5 h-1.5 rounded-full bg-[#0284C7]" />
+                <span
+                  style={{
+                    backgroundColor: isDark ? "#082f49" : "#E0F7FF",
+                    color: isDark ? "#7dd3fc" : "#0369A1",
+                  }}
+                  className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold"
+                >
+                  <span
+                    style={{ backgroundColor: isDark ? "#38bdf8" : "#0284C7" }}
+                    className="w-1.5 h-1.5 rounded-full"
+                  />
                   Active Hub
                 </span>
               </div>
 
               <div className="mt-5 space-y-3.5">
-                <div className="group flex items-start gap-3.5 p-3.5 rounded-2xl bg-[#F4F8FA] hover:bg-[#E0F7FF]/55 border border-slate-200/60 hover:border-[#0284C7]/25 transition">
-                  <div className="w-10 h-10 rounded-xl bg-[#E0F7FF] text-[#0284C7] flex items-center justify-center shrink-0">
+                {/* Item 1 */}
+                <div
+                  style={{
+                    backgroundColor: isDark ? "#1e293b" : "#F4F8FA",
+                    borderColor: isDark ? "#334155" : "#e2e8f0",
+                  }}
+                  className="flex items-start gap-3.5 p-3.5 rounded-2xl border transition"
+                >
+                  <div
+                    style={{
+                      backgroundColor: isDark ? "#082f49" : "#E0F7FF",
+                      color: isDark ? "#38bdf8" : "#0284C7",
+                    }}
+                    className="w-10 h-10 rounded-xl flex items-center justify-center shrink-0"
+                  >
                     <BookOpen className="w-5 h-5" />
                   </div>
                   <div>
-                    <h3 className="text-sm font-bold text-[#0F172A]">
+                    <h3
+                      style={{ color: isDark ? "#ffffff" : "#0F172A" }}
+                      className="text-sm font-bold"
+                    >
                       Structured Subject Batches
                     </h3>
-                    <p className="text-xs text-slate-600 mt-0.5 leading-relaxed">
-                      Clear class levels, learning modes, and upfront monthly fees.
+                    <p
+                      style={{ color: isDark ? "#cbd5e1" : "#475569" }}
+                      className="text-xs mt-0.5 leading-relaxed"
+                    >
+                      Clear class levels, learning modes, and upfront monthly
+                      fees.
                     </p>
                   </div>
                 </div>
 
-                <div className="group flex items-start gap-3.5 p-3.5 rounded-2xl bg-[#F4F8FA] hover:bg-teal-50/70 border border-slate-200/60 hover:border-[#0D9488]/25 transition">
-                  <div className="w-10 h-10 rounded-xl bg-teal-50 text-[#0D9488] flex items-center justify-center shrink-0">
+                {/* Item 2 */}
+                <div
+                  style={{
+                    backgroundColor: isDark ? "#1e293b" : "#F4F8FA",
+                    borderColor: isDark ? "#334155" : "#e2e8f0",
+                  }}
+                  className="flex items-start gap-3.5 p-3.5 rounded-2xl border transition"
+                >
+                  <div
+                    style={{
+                      backgroundColor: isDark ? "#042f2e" : "#f0fdfa",
+                      color: isDark ? "#2dd4bf" : "#0D9488",
+                    }}
+                    className="w-10 h-10 rounded-xl flex items-center justify-center shrink-0"
+                  >
                     <ShieldCheck className="w-5 h-5" />
                   </div>
                   <div>
-                    <h3 className="text-sm font-bold text-[#0F172A]">
+                    <h3
+                      style={{ color: isDark ? "#ffffff" : "#0F172A" }}
+                      className="text-sm font-bold"
+                    >
                       Role-Based Dashboards
                     </h3>
-                    <p className="text-xs text-slate-600 mt-0.5 leading-relaxed">
-                      Focused workspaces tailored for students, tutors, and admins.
+                    <p
+                      style={{ color: isDark ? "#cbd5e1" : "#475569" }}
+                      className="text-xs mt-0.5 leading-relaxed"
+                    >
+                      Focused workspaces tailored for students, tutors, and
+                      admins.
                     </p>
                   </div>
                 </div>
 
-                <div className="group flex items-start gap-3.5 p-3.5 rounded-2xl bg-[#F4F8FA] hover:bg-sky-50/80 border border-slate-200/60 hover:border-[#0369A1]/25 transition">
-                  <div className="w-10 h-10 rounded-xl bg-sky-50 text-[#0369A1] flex items-center justify-center shrink-0">
+                {/* Item 3 */}
+                <div
+                  style={{
+                    backgroundColor: isDark ? "#1e293b" : "#F4F8FA",
+                    borderColor: isDark ? "#334155" : "#e2e8f0",
+                  }}
+                  className="flex items-start gap-3.5 p-3.5 rounded-2xl border transition"
+                >
+                  <div
+                    style={{
+                      backgroundColor: isDark ? "#082f49" : "#f0f9ff",
+                      color: isDark ? "#38bdf8" : "#0369A1",
+                    }}
+                    className="w-10 h-10 rounded-xl flex items-center justify-center shrink-0"
+                  >
                     <Users className="w-5 h-5" />
                   </div>
                   <div>
-                    <h3 className="text-sm font-bold text-[#0F172A]">
+                    <h3
+                      style={{ color: isDark ? "#ffffff" : "#0F172A" }}
+                      className="text-sm font-bold"
+                    >
                       Seamless Application Flow
                     </h3>
-                    <p className="text-xs text-slate-600 mt-0.5 leading-relaxed">
+                    <p
+                      style={{ color: isDark ? "#cbd5e1" : "#475569" }}
+                      className="text-xs mt-0.5 leading-relaxed"
+                    >
                       Apply to tuitions smoothly and keep track of status updates.
                     </p>
                   </div>
                 </div>
               </div>
 
-              <div className="mt-6 pt-4 border-t border-slate-100 flex items-center justify-between text-xs">
-                <span className="text-slate-500 font-medium">
+              <div
+                style={{ borderTopColor: isDark ? "#1e293b" : "#f1f5f9" }}
+                className="mt-6 pt-4 border-t flex items-center justify-between text-xs"
+              >
+                <span
+                  style={{ color: isDark ? "#cbd5e1" : "#64748b" }}
+                  className="font-medium"
+                >
                   Start exploring open batches
                 </span>
                 <Link
                   href="/tuitions"
-                  className="font-semibold text-[#0284C7] hover:text-[#0369A1] inline-flex items-center gap-1 transition"
+                  style={{ color: isDark ? "#38bdf8" : "#0284C7" }}
+                  className="font-semibold inline-flex items-center gap-1 transition hover:underline"
                 >
                   <span>Browse Tuitions</span>
                   <ArrowUpRight className="w-3.5 h-3.5" />

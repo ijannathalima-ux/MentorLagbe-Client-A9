@@ -3,6 +3,7 @@ import { Outfit } from "next/font/google";
 import "./globals.css";
 import { Toaster } from "react-hot-toast";
 import LayoutShell from "@/components/shared/LayoutShell";
+import { ThemeProvider } from "@/components/shared/ThemeProvider";
 
 const outfitFonts = Outfit({
   variable: "--font-geist-sans",
@@ -22,11 +23,14 @@ export default function RootLayout({
   return (
     <html
       lang="en"
+      suppressHydrationWarning
       className={`${outfitFonts.className} h-full antialiased`}
     >
       <body className="min-h-full flex flex-col">
-        <Toaster />
-        <LayoutShell>{children}</LayoutShell>
+        <ThemeProvider>
+          <Toaster />
+          <LayoutShell>{children}</LayoutShell>
+        </ThemeProvider>
       </body>
     </html>
   );

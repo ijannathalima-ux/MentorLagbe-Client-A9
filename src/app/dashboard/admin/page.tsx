@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from "react";
 import { authClient } from "@/lib/auth-client";
+import { useTheme } from "@/components/shared/ThemeProvider";
 
 interface DashboardStats {
     totalUsers: number;
@@ -12,6 +13,9 @@ interface DashboardStats {
 }
 
 export default function AdminDashboardPage() {
+    const { theme, mounted } = useTheme();
+    const isDark = mounted && theme === "dark";
+
     const [stats, setStats] = useState<DashboardStats | null>(null);
     const [loading, setLoading] = useState(true);
 
@@ -60,12 +64,21 @@ export default function AdminDashboardPage() {
     ];
 
     return (
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
-            <h1 className="text-2xl font-bold text-slate-900">
+        <div
+            style={{ color: isDark ? "#f8fafc" : "#0f172a" }}
+            className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 transition-colors"
+        >
+            <h1
+                style={{ color: isDark ? "#ffffff" : "#0f172a" }}
+                className="text-2xl font-bold"
+            >
                 Admin Dashboard
             </h1>
 
-            <p className="mt-1 text-sm text-slate-600">
+            <p
+                style={{ color: isDark ? "#cbd5e1" : "#475569" }}
+                className="mt-1 text-sm"
+            >
                 Manage users, approve tuitions, and oversee platform activity.
             </p>
 
@@ -73,13 +86,23 @@ export default function AdminDashboardPage() {
                 {statCards.map((item) => (
                     <div
                         key={item.label}
-                        className="bg-white border border-slate-200 rounded-2xl p-5"
+                        style={{
+                            backgroundColor: isDark ? "#0f172a" : "#ffffff",
+                            borderColor: isDark ? "#1e293b" : "#e2e8f0",
+                        }}
+                        className="border rounded-2xl p-5 shadow-2xs transition-colors"
                     >
-                        <p className="text-sm font-medium text-slate-500">
+                        <p
+                            style={{ color: isDark ? "#94a3b8" : "#64748b" }}
+                            className="text-sm font-medium"
+                        >
                             {item.label}
                         </p>
 
-                        <p className="text-3xl font-bold text-slate-900 mt-3">
+                        <p
+                            style={{ color: isDark ? "#ffffff" : "#0f172a" }}
+                            className="text-3xl font-bold mt-3"
+                        >
                             {loading ? "..." : item.value ?? 0}
                         </p>
                     </div>

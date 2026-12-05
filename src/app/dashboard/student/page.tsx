@@ -1,17 +1,28 @@
 "use client";
 
 import Link from "next/link";
-import { BookOpen, CheckCircle2, Clock, Crown, FileText, ArrowRight } from "lucide-react";
+import {
+    BookOpen,
+    CheckCircle2,
+    Clock,
+    Crown,
+    FileText,
+    ArrowRight,
+} from "lucide-react";
 import { authClient } from "@/lib/auth-client";
+import { useTheme } from "@/components/shared/ThemeProvider";
 import { useEffect, useState } from "react";
 
 export default function StudentDashboardPage() {
+    const { theme, mounted } = useTheme();
+    const isDark = mounted && theme === "dark";
 
     const { data: session, isPending } = authClient.useSession();
     const [totalApplied, setTotalApplied] = useState(0);
     const [accepted, setAccepted] = useState(0);
     const [pending, setPending] = useState(0);
     const [statsLoading, setStatsLoading] = useState(true);
+    const [hoveredAction, setHoveredAction] = useState<string | null>(null);
 
     useEffect(() => {
         const fetchApplicationStats = async () => {
@@ -92,22 +103,40 @@ export default function StudentDashboardPage() {
         {
             label: "Current Plan",
             value: currentPlan,
-            subtext: currentPlan === "PRO" ? "Priority features active" : "Upgrade for extra perks",
+            subtext:
+                currentPlan === "PRO"
+                    ? "Priority features active"
+                    : "Upgrade for extra perks",
             icon: Crown,
         },
     ];
 
     return (
-        <div className="space-y-6">
+        <div
+            style={{ color: isDark ? "#f8fafc" : "#0f172a" }}
+            className="space-y-6 transition-colors"
+        >
             {/* Top Welcome Banner */}
-            <div className="bg-white border border-slate-200 rounded-2xl p-5 sm:p-6 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
+            <div
+                style={{
+                    backgroundColor: isDark ? "#0f172a" : "#ffffff",
+                    borderColor: isDark ? "#1e293b" : "#e2e8f0",
+                }}
+                className="border rounded-2xl p-5 sm:p-6 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 transition-colors"
+            >
                 <div>
-                    <h1 className="text-xl sm:text-2xl font-bold text-slate-900 tracking-tight">
+                    <h1
+                        style={{ color: isDark ? "#ffffff" : "#0f172a" }}
+                        className="text-xl sm:text-2xl font-bold tracking-tight"
+                    >
                         {isPending
                             ? "Welcome back..."
                             : `Welcome back, ${user?.name || "Student"}`}
                     </h1>
-                    <p className="mt-1 text-sm text-slate-600">
+                    <p
+                        style={{ color: isDark ? "#cbd5e1" : "#475569" }}
+                        className="mt-1 text-sm"
+                    >
                         Track your tuition applications, approval status, and learning plan.
                     </p>
                 </div>
@@ -128,20 +157,44 @@ export default function StudentDashboardPage() {
                     return (
                         <div
                             key={item.label}
-                            className="bg-white border border-slate-200 rounded-2xl p-5 flex flex-col justify-between gap-4"
+                            style={{
+                                backgroundColor: isDark ? "#0f172a" : "#ffffff",
+                                borderColor: isDark ? "#1e293b" : "#e2e8f0",
+                            }}
+                            className="border rounded-2xl p-5 flex flex-col justify-between gap-4 transition-colors"
                         >
                             <div className="flex items-center justify-between">
-                                <span className="text-xs font-semibold uppercase tracking-wider text-slate-500">
+                                <span
+                                    style={{ color: isDark ? "#94a3b8" : "#64748b" }}
+                                    className="text-xs font-semibold uppercase tracking-wider"
+                                >
                                     {item.label}
                                 </span>
-                                <div className="w-9 h-9 rounded-xl bg-sky-50 text-[#0284C7] flex items-center justify-center border border-sky-100">
+                                <div
+                                    style={{
+                                        backgroundColor: isDark ? "#082f49" : "#f0f9ff",
+                                        borderColor: isDark ? "#0369a1" : "#e0f2fe",
+                                        color: isDark ? "#38bdf8" : "#0284C7",
+                                    }}
+                                    className="w-9 h-9 rounded-xl flex items-center justify-center border"
+                                >
                                     <Icon className="w-4 h-4" />
                                 </div>
                             </div>
 
                             <div>
-                                <p className="text-2xl font-bold text-slate-900">{item.value}</p>
-                                <p className="mt-1 text-xs text-slate-500">{item.subtext}</p>
+                                <p
+                                    style={{ color: isDark ? "#ffffff" : "#0f172a" }}
+                                    className="text-2xl font-bold"
+                                >
+                                    {item.value}
+                                </p>
+                                <p
+                                    style={{ color: isDark ? "#94a3b8" : "#64748b" }}
+                                    className="mt-1 text-xs"
+                                >
+                                    {item.subtext}
+                                </p>
                             </div>
                         </div>
                     );
@@ -149,37 +202,133 @@ export default function StudentDashboardPage() {
             </div>
 
             {/* Quick Navigation / Next Steps */}
-            <div className="bg-white border border-slate-200 rounded-2xl p-5 sm:p-6 space-y-4">
+            <div
+                style={{
+                    backgroundColor: isDark ? "#0f172a" : "#ffffff",
+                    borderColor: isDark ? "#1e293b" : "#e2e8f0",
+                }}
+                className="border rounded-2xl p-5 sm:p-6 space-y-4 transition-colors"
+            >
                 <div className="flex items-center justify-between">
-                    <h2 className="text-base font-bold text-slate-900">Quick Actions</h2>
-                    <span className="text-xs text-slate-500">Student Tools</span>
+                    <h2
+                        style={{ color: isDark ? "#ffffff" : "#0f172a" }}
+                        className="text-base font-bold"
+                    >
+                        Quick Actions
+                    </h2>
+                    <span
+                        style={{ color: isDark ? "#94a3b8" : "#64748b" }}
+                        className="text-xs"
+                    >
+                        Student Tools
+                    </span>
                 </div>
 
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
                     <Link
                         href="/dashboard/student/my-applications"
-                        className="group p-4 rounded-xl border border-slate-200 hover:border-sky-300 bg-slate-50/60 hover:bg-sky-50/40 transition flex items-center justify-between"
+                        onMouseEnter={() => setHoveredAction("apps")}
+                        onMouseLeave={() => setHoveredAction(null)}
+                        style={{
+                            backgroundColor:
+                                hoveredAction === "apps"
+                                    ? isDark
+                                        ? "#1e293b"
+                                        : "#f0f9ff"
+                                    : isDark
+                                        ? "#1e293b"
+                                        : "#f8fafc",
+                            borderColor:
+                                hoveredAction === "apps"
+                                    ? isDark
+                                        ? "#0284c7"
+                                        : "#7dd3fc"
+                                    : isDark
+                                        ? "#334155"
+                                        : "#e2e8f0",
+                        }}
+                        className="group p-4 rounded-xl border transition flex items-center justify-between"
                     >
                         <div>
-                            <p className="text-sm font-semibold text-slate-900">My Applications</p>
-                            <p className="text-xs text-slate-500 mt-0.5">
+                            <p
+                                style={{ color: isDark ? "#ffffff" : "#0f172a" }}
+                                className="text-sm font-semibold"
+                            >
+                                My Applications
+                            </p>
+                            <p
+                                style={{ color: isDark ? "#cbd5e1" : "#64748b" }}
+                                className="text-xs mt-0.5"
+                            >
                                 View applied tuitions or cancel pending requests
                             </p>
                         </div>
-                        <ArrowRight className="w-4 h-4 text-slate-400 group-hover:text-[#0284C7] transition" />
+                        <ArrowRight
+                            style={{
+                                color:
+                                    hoveredAction === "apps"
+                                        ? isDark
+                                            ? "#38bdf8"
+                                            : "#0284C7"
+                                        : isDark
+                                            ? "#94a3b8"
+                                            : "#94a3b8",
+                            }}
+                            className="w-4 h-4 transition"
+                        />
                     </Link>
 
                     <Link
                         href="/pricing"
-                        className="group p-4 rounded-xl border border-slate-200 hover:border-sky-300 bg-slate-50/60 hover:bg-sky-50/40 transition flex items-center justify-between"
+                        onMouseEnter={() => setHoveredAction("pricing")}
+                        onMouseLeave={() => setHoveredAction(null)}
+                        style={{
+                            backgroundColor:
+                                hoveredAction === "pricing"
+                                    ? isDark
+                                        ? "#1e293b"
+                                        : "#f0f9ff"
+                                    : isDark
+                                        ? "#1e293b"
+                                        : "#f8fafc",
+                            borderColor:
+                                hoveredAction === "pricing"
+                                    ? isDark
+                                        ? "#0284c7"
+                                        : "#7dd3fc"
+                                    : isDark
+                                        ? "#334155"
+                                        : "#e2e8f0",
+                        }}
+                        className="group p-4 rounded-xl border transition flex items-center justify-between"
                     >
                         <div>
-                            <p className="text-sm font-semibold text-slate-900">Upgrade to Pro</p>
-                            <p className="text-xs text-slate-500 mt-0.5">
+                            <p
+                                style={{ color: isDark ? "#ffffff" : "#0f172a" }}
+                                className="text-sm font-semibold"
+                            >
+                                Upgrade to Pro
+                            </p>
+                            <p
+                                style={{ color: isDark ? "#cbd5e1" : "#64748b" }}
+                                className="text-xs mt-0.5"
+                            >
                                 Explore Pro benefits and subscription options
                             </p>
                         </div>
-                        <ArrowRight className="w-4 h-4 text-slate-400 group-hover:text-[#0284C7] transition" />
+                        <ArrowRight
+                            style={{
+                                color:
+                                    hoveredAction === "pricing"
+                                        ? isDark
+                                            ? "#38bdf8"
+                                            : "#0284C7"
+                                        : isDark
+                                            ? "#94a3b8"
+                                            : "#94a3b8",
+                            }}
+                            className="w-4 h-4 transition"
+                        />
                     </Link>
                 </div>
             </div>

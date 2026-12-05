@@ -1,5 +1,6 @@
-import Link from "next/link";
+"use client";
 
+import Link from "next/link";
 import {
     GraduationCap,
     ShieldCheck,
@@ -11,6 +12,7 @@ import {
     Sparkles,
 } from "lucide-react";
 import HowItWorks from "@/components/home/HowItWorks";
+import { useTheme } from "@/components/shared/ThemeProvider";
 
 const STAKEHOLDER_ROLES = [
     {
@@ -24,7 +26,7 @@ const STAKEHOLDER_ROLES = [
             "Student Pro ($10) for priority visibility & unlimited bookmarks",
         ],
         icon: GraduationCap,
-        accent: "sky",
+        accent: "sky" as const,
     },
     {
         role: "For Tutors",
@@ -37,7 +39,7 @@ const STAKEHOLDER_ROLES = [
             "Tutor Pro ($15) for unlimited tuition batches & Pro badge",
         ],
         icon: BookOpen,
-        accent: "teal",
+        accent: "teal" as const,
     },
     {
         role: "For Admins",
@@ -50,52 +52,107 @@ const STAKEHOLDER_ROLES = [
             "Track platform-wide Stripe subscription records",
         ],
         icon: ShieldCheck,
-        accent: "sky",
+        accent: "sky" as const,
     },
 ];
 
 export default function AboutPage() {
+    const { theme, mounted } = useTheme();
+    const isDark = mounted && theme === "dark";
+
     return (
-        <main className="bg-[#F4F8FA] min-h-screen">
+        <main
+            style={{
+                backgroundColor: isDark ? "#020617" : "#F4F8FA",
+                color: isDark ? "#f8fafc" : "#0F172A",
+            }}
+            className="min-h-screen transition-colors"
+        >
             {/* Top Hero Header */}
-            <section className="relative overflow-hidden bg-white border-b border-slate-200/80 py-14 lg:py-20">
+            <section
+                style={{
+                    backgroundColor: isDark ? "#0f172a" : "#ffffff",
+                    borderBottomColor: isDark ? "#1e293b" : "#e2e8f0",
+                }}
+                className="relative overflow-hidden border-b py-14 lg:py-20 transition-colors"
+            >
                 <div
                     aria-hidden="true"
-                    className="pointer-events-none absolute -top-24 right-1/4 w-96 h-96 rounded-full bg-[#0284C7]/10 blur-3xl"
+                    className="pointer-events-none absolute -top-24 right-1/4 w-96 h-96 rounded-full blur-3xl"
+                    style={{
+                        backgroundColor: isDark
+                            ? "rgba(56, 189, 248, 0.12)"
+                            : "rgba(2, 132, 199, 0.10)",
+                    }}
                 />
                 <div
                     aria-hidden="true"
-                    className="pointer-events-none absolute -bottom-24 left-1/4 w-80 h-80 rounded-full bg-[#0D9488]/10 blur-3xl"
+                    className="pointer-events-none absolute -bottom-24 left-1/4 w-80 h-80 rounded-full blur-3xl"
+                    style={{
+                        backgroundColor: isDark
+                            ? "rgba(45, 212, 191, 0.10)"
+                            : "rgba(13, 148, 136, 0.10)",
+                    }}
                 />
 
                 <div className="relative max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
-                    <span className="inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full bg-[#E0F7FF] text-[#0369A1] text-xs font-bold uppercase tracking-wider">
-                        <Sparkles className="w-3.5 h-3.5 text-[#0284C7]" />
+                    <span
+                        style={{
+                            backgroundColor: isDark ? "#082f49" : "#E0F7FF",
+                            color: isDark ? "#7dd3fc" : "#0369A1",
+                        }}
+                        className="inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full text-xs font-bold uppercase tracking-wider"
+                    >
+                        <Sparkles
+                            style={{ color: isDark ? "#38bdf8" : "#0284C7" }}
+                            className="w-3.5 h-3.5"
+                        />
                         About MentorLagbe
                     </span>
 
-                    <h1 className="text-3xl sm:text-5xl font-extrabold tracking-tight text-[#0F172A] mt-4 leading-tight">
+                    <h1
+                        style={{ color: isDark ? "#ffffff" : "#0F172A" }}
+                        className="text-3xl sm:text-5xl font-extrabold tracking-tight mt-4 leading-tight"
+                    >
                         A Smarter Way to Connect{" "}
-                        <span className="bg-gradient-to-r from-[#0284C7] to-[#0D9488] bg-clip-text text-transparent">
+                        <span
+                            style={{ color: isDark ? "#38bdf8" : "#0284C7" }}
+                        >
                             Learners &amp; Mentors
                         </span>
                     </h1>
 
-                    <p className="mt-5 text-base sm:text-lg text-slate-600 leading-relaxed max-w-2xl mx-auto">
-                        MentorLagbe is a role-based EdTech tuition and mentorship platform built to solve a simple challenge: helping students find verified, structured academic guidance while giving qualified tutors a clean space to manage their batches.
+                    <p
+                        style={{ color: isDark ? "#cbd5e1" : "#475569" }}
+                        className="mt-5 text-base sm:text-lg leading-relaxed max-w-2xl mx-auto"
+                    >
+                        MentorLagbe is a role-based EdTech tuition and mentorship platform
+                        built to solve a simple challenge: helping students find verified,
+                        structured academic guidance while giving qualified tutors a clean
+                        space to manage their batches.
                     </p>
 
                     <div className="mt-8 flex flex-wrap items-center justify-center gap-3">
                         <Link
                             href="/tuitions"
-                            className="inline-flex items-center gap-1.5 px-6 py-3 rounded-xl bg-[#0284C7] hover:bg-[#0369A1] text-white text-sm font-semibold transition shadow-xs"
+                            style={{
+                                backgroundColor: "#0284C7",
+                                color: "#ffffff",
+                            }}
+                            className="inline-flex items-center gap-1.5 px-6 py-3 rounded-xl hover:opacity-95 text-sm font-semibold transition shadow-xs"
                         >
                             <span>Browse Approved Tuitions</span>
                             <ArrowUpRight className="w-4 h-4" />
                         </Link>
+
                         <Link
                             href="/pricing"
-                            className="inline-flex items-center gap-1.5 px-6 py-3 rounded-xl bg-[#F4F8FA] hover:bg-[#E0F7FF] text-[#0369A1] border border-slate-200 text-sm font-semibold transition"
+                            style={{
+                                backgroundColor: isDark ? "#1e293b" : "#F4F8FA",
+                                color: isDark ? "#7dd3fc" : "#0369A1",
+                                borderColor: isDark ? "#334155" : "#e2e8f0",
+                            }}
+                            className="inline-flex items-center gap-1.5 px-6 py-3 rounded-xl border text-sm font-semibold transition hover:border-sky-500"
                         >
                             <span>Explore Pro Plans</span>
                         </Link>
@@ -105,61 +162,141 @@ export default function AboutPage() {
 
             {/* Why MentorLagbe Exists */}
             <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
-                <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center bg-white rounded-3xl border border-slate-200/90 p-7 sm:p-10 shadow-2xs">
+                <div
+                    style={{
+                        backgroundColor: isDark ? "#0f172a" : "#ffffff",
+                        borderColor: isDark ? "#1e293b" : "#e2e8f0",
+                    }}
+                    className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center rounded-3xl border p-7 sm:p-10 shadow-2xs transition-colors"
+                >
                     <div className="lg:col-span-7">
-                        <p className="text-xs font-bold uppercase tracking-wider text-[#0284C7]">
+                        <p
+                            style={{ color: isDark ? "#38bdf8" : "#0284C7" }}
+                            className="text-xs font-bold uppercase tracking-wider"
+                        >
                             Our Purpose
                         </p>
-                        <h2 className="text-2xl sm:text-3xl font-bold text-[#0F172A] mt-1">
+                        <h2
+                            style={{ color: isDark ? "#ffffff" : "#0F172A" }}
+                            className="text-2xl sm:text-3xl font-bold mt-1"
+                        >
                             Why We Built MentorLagbe
                         </h2>
-                        <p className="text-sm sm:text-base text-slate-600 mt-4 leading-relaxed">
-                            Students and parents often struggle to compare tuition options by subject, class level, schedule, and monthly fee—whether online or offline. At the same time, skilled mentors need an organized workflow to publish batches and handle student enrollments without scattered messages.
+                        <p
+                            style={{ color: isDark ? "#cbd5e1" : "#475569" }}
+                            className="text-sm sm:text-base mt-4 leading-relaxed"
+                        >
+                            Students and parents often struggle to compare tuition options by
+                            subject, class level, schedule, and monthly fee—whether online or
+                            offline. At the same time, skilled mentors need an organized
+                            workflow to publish batches and handle student enrollments without
+                            scattered messages.
                         </p>
-                        <p className="text-sm sm:text-base text-slate-600 mt-3 leading-relaxed">
-                            MentorLagbe brings both sides together in one moderated ecosystem with dedicated dashboards, transparent status updates, and optional Stripe Pro memberships.
+                        <p
+                            style={{ color: isDark ? "#cbd5e1" : "#475569" }}
+                            className="text-sm sm:text-base mt-3 leading-relaxed"
+                        >
+                            MentorLagbe brings both sides together in one moderated ecosystem
+                            with dedicated dashboards, transparent status updates, and
+                            optional Stripe Pro memberships.
                         </p>
                     </div>
 
                     <div className="lg:col-span-5 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-1 gap-4">
-                        <div className="p-4 rounded-2xl bg-[#F4F8FA] border border-slate-200/70 flex items-start gap-3.5">
-                            <div className="w-10 h-10 rounded-xl bg-[#E0F7FF] text-[#0284C7] flex items-center justify-center shrink-0">
+                        <div
+                            style={{
+                                backgroundColor: isDark ? "#1e293b" : "#F4F8FA",
+                                borderColor: isDark ? "#334155" : "#e2e8f0",
+                            }}
+                            className="p-4 rounded-2xl border flex items-start gap-3.5 transition-colors"
+                        >
+                            <div
+                                style={{
+                                    backgroundColor: isDark ? "#082f49" : "#E0F7FF",
+                                    color: isDark ? "#38bdf8" : "#0284C7",
+                                }}
+                                className="w-10 h-10 rounded-xl flex items-center justify-center shrink-0"
+                            >
                                 <Users className="w-5 h-5" />
                             </div>
                             <div>
-                                <h3 className="text-sm font-bold text-[#0F172A]">
+                                <h3
+                                    style={{ color: isDark ? "#ffffff" : "#0F172A" }}
+                                    className="text-sm font-bold"
+                                >
                                     3 Dedicated Roles
                                 </h3>
-                                <p className="text-xs text-slate-600 mt-0.5">
+                                <p
+                                    style={{ color: isDark ? "#cbd5e1" : "#475569" }}
+                                    className="text-xs mt-0.5"
+                                >
                                     Tailored workspaces for Students, Tutors, and Platform Admins.
                                 </p>
                             </div>
                         </div>
 
-                        <div className="p-4 rounded-2xl bg-[#F4F8FA] border border-slate-200/70 flex items-start gap-3.5">
-                            <div className="w-10 h-10 rounded-xl bg-teal-50 text-[#0D9488] flex items-center justify-center shrink-0">
+                        <div
+                            style={{
+                                backgroundColor: isDark ? "#1e293b" : "#F4F8FA",
+                                borderColor: isDark ? "#334155" : "#e2e8f0",
+                            }}
+                            className="p-4 rounded-2xl border flex items-start gap-3.5 transition-colors"
+                        >
+                            <div
+                                style={{
+                                    backgroundColor: isDark ? "#042f2e" : "#f0fdfa",
+                                    color: isDark ? "#2dd4bf" : "#0D9488",
+                                }}
+                                className="w-10 h-10 rounded-xl flex items-center justify-center shrink-0"
+                            >
                                 <ShieldCheck className="w-5 h-5" />
                             </div>
                             <div>
-                                <h3 className="text-sm font-bold text-[#0F172A]">
+                                <h3
+                                    style={{ color: isDark ? "#ffffff" : "#0F172A" }}
+                                    className="text-sm font-bold"
+                                >
                                     Verified Batch Moderation
                                 </h3>
-                                <p className="text-xs text-slate-600 mt-0.5">
-                                    Only Admin-approved, active tuitions appear on public listings.
+                                <p
+                                    style={{ color: isDark ? "#cbd5e1" : "#475569" }}
+                                    className="text-xs mt-0.5"
+                                >
+                                    Only Admin-approved, active tuitions appear on public
+                                    listings.
                                 </p>
                             </div>
                         </div>
 
-                        <div className="p-4 rounded-2xl bg-[#F4F8FA] border border-slate-200/70 flex items-start gap-3.5">
-                            <div className="w-10 h-10 rounded-xl bg-sky-50 text-[#0369A1] flex items-center justify-center shrink-0">
+                        <div
+                            style={{
+                                backgroundColor: isDark ? "#1e293b" : "#F4F8FA",
+                                borderColor: isDark ? "#334155" : "#e2e8f0",
+                            }}
+                            className="p-4 rounded-2xl border flex items-start gap-3.5 transition-colors"
+                        >
+                            <div
+                                style={{
+                                    backgroundColor: isDark ? "#082f49" : "#f0f9ff",
+                                    color: isDark ? "#38bdf8" : "#0369A1",
+                                }}
+                                className="w-10 h-10 rounded-xl flex items-center justify-center shrink-0"
+                            >
                                 <CreditCard className="w-5 h-5" />
                             </div>
                             <div>
-                                <h3 className="text-sm font-bold text-[#0F172A]">
+                                <h3
+                                    style={{ color: isDark ? "#ffffff" : "#0F172A" }}
+                                    className="text-sm font-bold"
+                                >
                                     Stripe Pro Upgrades
                                 </h3>
-                                <p className="text-xs text-slate-600 mt-0.5">
-                                    Seamless one-time upgrades for Student Pro and Tutor Pro tiers.
+                                <p
+                                    style={{ color: isDark ? "#cbd5e1" : "#475569" }}
+                                    className="text-xs mt-0.5"
+                                >
+                                    Seamless one-time upgrades for Student Pro and Tutor Pro
+                                    tiers.
                                 </p>
                             </div>
                         </div>
@@ -170,10 +307,16 @@ export default function AboutPage() {
             {/* Role-Based Ecosystem Cards */}
             <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pb-16">
                 <div className="text-center max-w-2xl mx-auto mb-10">
-                    <p className="text-xs font-bold uppercase tracking-wider text-[#0284C7]">
+                    <p
+                        style={{ color: isDark ? "#38bdf8" : "#0284C7" }}
+                        className="text-xs font-bold uppercase tracking-wider"
+                    >
                         Platform Ecosystem
                     </p>
-                    <h2 className="text-2xl sm:text-3xl font-bold text-[#0F172A] mt-1">
+                    <h2
+                        style={{ color: isDark ? "#ffffff" : "#0F172A" }}
+                        className="text-2xl sm:text-3xl font-bold mt-1"
+                    >
                         Designed Around Every Stakeholder
                     </h2>
                 </div>
@@ -182,45 +325,99 @@ export default function AboutPage() {
                     {STAKEHOLDER_ROLES.map((item) => {
                         const IconComponent = item.icon;
                         const isTeal = item.accent === "teal";
+
                         return (
                             <div
                                 key={item.role}
-                                className="h-full flex flex-col justify-between rounded-2xl bg-white border border-slate-200 p-6 sm:p-7 shadow-2xs"
+                                style={{
+                                    backgroundColor: isDark ? "#0f172a" : "#ffffff",
+                                    borderColor: isDark ? "#1e293b" : "#e2e8f0",
+                                }}
+                                className="h-full flex flex-col justify-between rounded-2xl border p-6 sm:p-7 shadow-2xs transition-colors"
                             >
                                 <div>
                                     <div className="flex items-center justify-between mb-4">
                                         <span
-                                            className={`px-3 py-1 rounded-full text-xs font-semibold ${isTeal
-                                                    ? "bg-teal-50 text-[#0D9488]"
-                                                    : "bg-[#E0F7FF] text-[#0369A1]"
-                                                }`}
+                                            style={{
+                                                backgroundColor: isTeal
+                                                    ? isDark
+                                                        ? "#042f2e"
+                                                        : "#f0fdfa"
+                                                    : isDark
+                                                        ? "#082f49"
+                                                        : "#E0F7FF",
+                                                color: isTeal
+                                                    ? isDark
+                                                        ? "#5eead4"
+                                                        : "#0D9488"
+                                                    : isDark
+                                                        ? "#7dd3fc"
+                                                        : "#0369A1",
+                                            }}
+                                            className="px-3 py-1 rounded-full text-xs font-semibold"
                                         >
                                             {item.role}
                                         </span>
+
                                         <div
-                                            className={`w-10 h-10 rounded-xl flex items-center justify-center ${isTeal
-                                                    ? "bg-teal-50 text-[#0D9488]"
-                                                    : "bg-[#E0F7FF] text-[#0284C7]"
-                                                }`}
+                                            style={{
+                                                backgroundColor: isTeal
+                                                    ? isDark
+                                                        ? "#042f2e"
+                                                        : "#f0fdfa"
+                                                    : isDark
+                                                        ? "#082f49"
+                                                        : "#E0F7FF",
+                                                color: isTeal
+                                                    ? isDark
+                                                        ? "#2dd4bf"
+                                                        : "#0D9488"
+                                                    : isDark
+                                                        ? "#38bdf8"
+                                                        : "#0284C7",
+                                            }}
+                                            className="w-10 h-10 rounded-xl flex items-center justify-center"
                                         >
                                             <IconComponent className="w-5 h-5" />
                                         </div>
                                     </div>
 
-                                    <h3 className="text-lg font-bold text-[#0F172A]">
+                                    <h3
+                                        style={{ color: isDark ? "#ffffff" : "#0F172A" }}
+                                        className="text-lg font-bold"
+                                    >
                                         {item.title}
                                     </h3>
-                                    <p className="text-sm text-slate-600 mt-2 leading-relaxed">
+
+                                    <p
+                                        style={{ color: isDark ? "#cbd5e1" : "#475569" }}
+                                        className="text-sm mt-2 leading-relaxed"
+                                    >
                                         {item.description}
                                     </p>
                                 </div>
 
-                                <ul className="mt-6 pt-4 border-t border-slate-100 space-y-2.5 text-xs text-slate-600">
+                                <ul
+                                    style={{ borderTopColor: isDark ? "#1e293b" : "#f1f5f9" }}
+                                    className="mt-6 pt-4 border-t space-y-2.5 text-xs"
+                                >
                                     {item.highlights.map((point) => (
-                                        <li key={point} className="flex items-start gap-2">
+                                        <li
+                                            key={point}
+                                            style={{ color: isDark ? "#cbd5e1" : "#475569" }}
+                                            className="flex items-start gap-2"
+                                        >
                                             <CheckCircle2
-                                                className={`w-4 h-4 shrink-0 mt-0.5 ${isTeal ? "text-[#0D9488]" : "text-[#0284C7]"
-                                                    }`}
+                                                style={{
+                                                    color: isTeal
+                                                        ? isDark
+                                                            ? "#2dd4bf"
+                                                            : "#0D9488"
+                                                        : isDark
+                                                            ? "#38bdf8"
+                                                            : "#0284C7",
+                                                }}
+                                                className="w-4 h-4 shrink-0 mt-0.5"
                                             />
                                             <span>{point}</span>
                                         </li>
@@ -231,6 +428,7 @@ export default function AboutPage() {
                     })}
                 </div>
             </section>
+
             <HowItWorks />
         </main>
     );
